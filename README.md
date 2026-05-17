@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Keebo — a friendly typing playground
 
-## Getting Started
+A playful Next.js app for learning to touch-type correctly, guided by **Keebo**,
+a keycap mascot whose face reacts as you type. Built with Next 16 (App Router),
+React 19, and TypeScript.
 
-First, run the development server:
+## The core idea
+
+Keebo only moves you forward when you press the **correct** key. A wrong key
+never lands — the centre tile wobbles, Keebo looks surprised, and you try
+again. You can never practise a mistake, so every keystroke your fingers learn
+is a good one.
+
+The challenge itself is always **centred and focused**: the character you must
+type next sits dead in the middle of the screen, with everything else scrolling
+past it through a soft-edged window.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## What's inside
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Area | Route | What it does |
+|------|-------|--------------|
+| **The Trail** | `/practice` | 13 colourful "stops" that teach the keyboard one finger at a time. Glowing on-screen keyboard + finger map. Clear a stop to earn a ⭐. |
+| **Sprint** | `/test` | Timed bursts (15/30/60/120s) or fixed word counts. Live WPM, accuracy, and miss count. |
+| **Showdown** | `/race` | Race a passage against three rival creatures with a 3·2·1 countdown. |
+| **Stats** | `/progress` | Best WPM, accuracy, a recent-speed chart, 8 unlockable badges, and run history — all saved to `localStorage`. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## How typing is scored
 
-## Learn More
+- **WPM** = (correct characters ÷ 5) ÷ minutes elapsed
+- **Raw WPM** = all keypresses, including rejected ones
+- **Accuracy** = correct keypresses ÷ total keypresses
+- **Oops / misses** = wrong keys that bounced off
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `lib/useTyping.ts` — the engine. A global keydown listener where **only the
+  correct key advances**; wrong keys raise a miss + flash. Optional countdown.
+- `components/FocusStrip.tsx` — the centred character scroller (windowed render,
+  measures the active tile and pins it to screen centre).
+- `components/Keebo.tsx` — the SVG mascot with `idle`/`happy`/`oops`/`cheer` moods.
+- `lib/keys.ts` — QWERTY layout + key→finger + shift mapping.
+- `lib/lessons.ts` — cumulative Trail stops + passage generator.
+- `lib/words.ts` / `lib/quotes.ts` — word bank and race passages.
+- `lib/stats.ts` — `localStorage` persistence for runs and stop bests.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No backend, no database — everything runs in the browser.

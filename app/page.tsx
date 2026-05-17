@@ -1,65 +1,91 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Keebo } from "@/components/Keebo";
+
+const MODES = [
+  {
+    cls: "c1",
+    href: "/practice",
+    emoji: "🐾",
+    title: "The Trail",
+    body: "Friendly stops that teach the keyboard one finger at a time, with a glowing on-screen guide.",
+    go: "Start walking",
+  },
+  {
+    cls: "c2",
+    href: "/test",
+    emoji: "⏱️",
+    title: "Sprint",
+    body: "A quick burst against the clock. See how many clean keys you can land before time runs out.",
+    go: "Beat the clock",
+  },
+  {
+    cls: "c3",
+    href: "/race",
+    emoji: "🚩",
+    title: "Showdown",
+    body: "Line up against Keebo's rival typists and dash across the finish line — accuracy decides it.",
+    go: "Race a rival",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <>
+      <section className="hero">
+        <div>
+          <span className="eyebrow">Hello, happy hands 👋</span>
+          <h1 className="hero-title">
+            Learn to type, <em>one key</em> at a time.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+          <svg className="squiggle" viewBox="0 0 190 14" fill="none">
+            <path
+              d="M2 8C20 2 30 12 48 8s28-10 46-4 30 10 48 4 28-8 44-2"
+              stroke="var(--sun)"
+              strokeWidth="5"
+              strokeLinecap="round"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </svg>
+          <p className="hero-sub">
+            Keebo is a playground for your fingers. It only moves you forward
+            when you press the <strong>correct</strong> key — so you can never
+            practise a mistake.
+          </p>
+          <div className="hero-cta">
+            <Link href="/practice" className="btn btn-coral btn-big">
+              Start the trail
+            </Link>
+            <Link href="/test" className="btn btn-big">
+              Quick sprint
+            </Link>
+          </div>
         </div>
-      </main>
-    </div>
+        <div className="hero-art">
+          <Keebo mood="happy" size={210} />
+        </div>
+      </section>
+
+      <div className="mode-grid">
+        {MODES.map((m) => (
+          <Link key={m.href} href={m.href} className={`mode-card ${m.cls}`}>
+            <div className="mode-emoji">{m.emoji}</div>
+            <h3>{m.title}</h3>
+            <p>{m.body}</p>
+            <div className="go">{m.go} →</div>
+          </Link>
+        ))}
+      </div>
+
+      <div className="card mt-lg" style={{ padding: "1.7rem 1.9rem" }}>
+        <h2 style={{ fontSize: "1.5rem", marginBottom: "0.5rem" }}>
+          Why one key at a time?
+        </h2>
+        <p style={{ margin: 0, color: "var(--ink-soft)", maxWidth: "66ch" }}>
+          Most typing apps let you race ahead and fix mistakes later. Keebo
+          doesn&apos;t. The wrong key simply won&apos;t go in — it wobbles, Keebo
+          looks surprised, and you try again. That means every keystroke your
+          fingers actually learn is a correct one. Good habits, built in.
+        </p>
+      </div>
+    </>
   );
 }
